@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Tencent Cloud Monitor",
+    "description": "A sidebar panel for CVM instance details, live load, WAN line rates and connection counts, from a node dashboard and/or the Tencent Cloud API"
+  }
+}

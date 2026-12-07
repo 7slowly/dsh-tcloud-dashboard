@@ -1,0 +1,3 @@
+- insert:
+    - id: tcloud-dashboard
+      name: '@local/dsh-tcloud-dashboard'

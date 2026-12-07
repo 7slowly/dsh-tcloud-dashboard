@@ -1,0 +1,23 @@
+{
+  "name": "@local/dsh-tcloud-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "腾讯云主机监控面板：实例信息、实时负载与线路连接速率",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./sources": "./sources.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": ["index.js", "client.js", "sources.js", "cordis.patch.yml", "icon.svg", "locale/*.json"],
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
