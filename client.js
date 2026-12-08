@@ -58,7 +58,7 @@ window.__ModuleLoader__.load({
       'lastSuccess': '最近成功', 'errorReasons': '失败原因', 'channelDetail': '通道明细',
       'definitions': '口径说明', 'healthEndpoint': '健康端点', 'healthHint': '可接 Uptime Kuma 复用状态页与告警通道',
       'stale': '数据可能陈旧', 'channelsOk': '成功', 'channelsFailed': '失败',
-      'instantConnections': '瞬时连接数（非活跃用户数）',
+      'instantConnections': '瞬时连接数',
     };
     const en = {
       'panel': 'Forwarding Nodes', 'title': 'Forwarding Nodes',
@@ -96,7 +96,7 @@ window.__ModuleLoader__.load({
       'lastSuccess': 'Last success', 'errorReasons': 'Failure reasons', 'channelDetail': 'Channel detail',
       'definitions': 'Definitions', 'healthEndpoint': 'Health endpoint', 'healthHint': 'Uptime Kuma compatible status page & alerts',
       'stale': 'Possibly stale', 'channelsOk': 'OK', 'channelsFailed': 'Failed',
-      'instantConnections': 'Instant connections (not active users)',
+      'instantConnections': 'Instant connections',
     };
 
     /* ------------------------------------------------------------- theme contract */
@@ -127,9 +127,9 @@ window.__ModuleLoader__.load({
         tokens: (dark) => skinTokens(dark, 'bg-base', 'bg-layer-1', 'label-primary', 'border-l1') },
     ];
     const BASE_CSS = `
-.tc-app{min-height:100%;padding:26px 30px 40px;background:var(--tc-bg);color:var(--tc-text);font-size:13px;line-height:1.5;container-type:inline-size}
+.tc-app{min-height:100%;padding:26px 30px 40px;background:var(--tc-bg);color:var(--tc-text);font-size:13px;line-height:1.5}
 .tc-app *{box-sizing:border-box}
-.tc-inner{max-width:var(--tc-maxw);margin:0 auto}
+.tc-inner{max-width:var(--tc-maxw);margin:0 auto;container-type:inline-size}
 .tc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .tc-title{font-size:22px;font-weight:650;letter-spacing:-.01em;margin:0 0 4px}
 .tc-sub{color:var(--tc-muted);font-size:12px;margin:0}
@@ -146,8 +146,8 @@ window.__ModuleLoader__.load({
 .tc-tab{font:inherit;min-height:44px;padding:10px 15px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--tc-muted);cursor:pointer;white-space:nowrap}
 .tc-tab:hover{color:var(--tc-text)}
 .tc-tab-active{color:var(--tc-accent);border-bottom-color:var(--tc-accent);font-weight:600}
-.tc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:var(--tc-gap)}
-.tc-two{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:var(--tc-gap)}
+.tc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--tc-gap)}
+.tc-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tc-gap)}
 .tc-card{border:1px solid var(--tc-border);border-radius:var(--tc-radius);background:var(--tc-surface);padding:16px 18px;box-shadow:0 2px calc(var(--tc-shadow) * 6px) var(--tc-border)}
 .tc-card-label{color:var(--tc-muted);font-size:11px;letter-spacing:.02em;margin:0 0 8px;text-transform:uppercase}
 .tc-card-value-sm{font-size:17px;letter-spacing:0}
@@ -172,7 +172,7 @@ window.__ModuleLoader__.load({
 .tc-legend{display:flex;gap:16px;color:var(--tc-muted);font-size:11px;margin-top:6px}
 .tc-legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px;background:var(--tc-chartA)}
 .tc-legend i.tc-legend-b{background:var(--tc-chartB)}
-.tc-hero{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--tc-gap);margin-bottom:22px}
+.tc-hero{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--tc-gap);margin-bottom:22px}
 .tc-hero .tc-card{border-top:2px solid var(--tc-accent)}
 .tc-line{border-left:3px solid var(--tc-ok)}
 .tc-line-bad{border-left-color:var(--tc-danger)}
@@ -190,8 +190,11 @@ window.__ModuleLoader__.load({
 .tc-field{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--tc-muted)}
 .tc-input{font:inherit;padding:9px 11px;border-radius:calc(var(--tc-radius) / 2);border:1px solid var(--tc-border);background:var(--tc-bg);color:var(--tc-text)}
 .tc-input:focus{outline:none;border-color:var(--tc-accent)}
+@container (max-width:1100px){
+  .tc-hero{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @container (max-width:900px){
-  .tc-app{padding:20px 20px 32px}
   .tc-head{flex-direction:column;align-items:flex-start}
   .tc-actions{width:100%}
   .tc-tabs{overflow:visible}
@@ -199,12 +202,11 @@ window.__ModuleLoader__.load({
   .tc-hero,.tc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tc-two{grid-template-columns:minmax(0,1fr)}
 }
-@container (max-width:520px){
-  .tc-app{padding:16px 14px 28px}
+@container (max-width:600px){
+  .tc-hero,.tc-grid{grid-template-columns:minmax(0,1fr)}
   .tc-tl-row{grid-template-columns:minmax(0,1fr) 62px;gap:8px}
   .tc-tl-cells{grid-column:1 / -1;height:14px}
   .tc-tl-meta{grid-column:1 / -1}
-  .tc-hero,.tc-grid{grid-template-columns:minmax(0,1fr)}
   .tc-select{flex:1 1 120px}
   .tc-card-value{font-size:21px}
 }
@@ -213,7 +215,7 @@ window.__ModuleLoader__.load({
     function skinCss(skin, dark) {
       const tokens = skin.tokens(dark);
       const vars = TOKENS.map((name) => `--tc-${name}:${tokens[name] || ALIAS('label-primary')}`).join(';');
-      return `.tc-app{${vars};--tc-radius:${skin.radius}px;--tc-gap:${skin.gap}px;--tc-shadow:${skin.shadow}}${BASE_CSS}`;
+      return `.tc-app{${vars};--tc-radius:${skin.radius}px;--tc-gap:${skin.gap}px;--tc-shadow:${skin.shadow};--tc-maxw:1360px}${BASE_CSS}`;
     }
 
     /* ------------------------------------------------------------- registries */
