@@ -127,7 +127,7 @@ window.__ModuleLoader__.load({
         tokens: (dark) => skinTokens(dark, 'bg-base', 'bg-layer-1', 'label-primary', 'border-l1') },
     ];
     const BASE_CSS = `
-.tc-app{min-height:100%;padding:26px 30px 40px;background:var(--tc-bg);color:var(--tc-text);font-size:13px;line-height:1.5}
+.tc-app{box-sizing:border-box;height:100%;min-height:0;overflow-y:auto;padding:26px 30px 40px;background:var(--tc-bg);color:var(--tc-text);font-size:13px;line-height:1.5}
 .tc-app *{box-sizing:border-box}
 .tc-inner{max-width:var(--tc-maxw);margin:0 auto;container-type:inline-size}
 .tc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
